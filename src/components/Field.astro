@@ -1,0 +1,27 @@
+---
+import { fieldBackground, resolveField, type FieldPreset } from "../scripts/field-presets";
+
+interface Props {
+  field: FieldPreset;
+  salt: string;
+  class: string;
+  mode?: number;
+  live?: boolean;
+}
+
+const { field, salt, class: className, mode = 0, live = false } = Astro.props;
+const background = mode === 1 ? "#0d0f11" : fieldBackground(resolveField(field, salt).colors);
+---
+<div class:list={["lx-field", className]} style={{ background }} data-field={field} data-salt={salt} data-mode={mode} data-live={live || undefined}>
+  <canvas aria-hidden="true"></canvas>
+  <slot />
+</div>
+
+<script>
+  import { mountField } from "../scripts/field-renderer";
+
+  document.querySelectorAll<HTMLElement>(".lx-field[data-field]").forEach((host) => {
+    const canvas = host.querySelector("canvas");
+    if (canvas) mountField(canvas, host);
+  });
+</script>

@@ -16,7 +16,7 @@ import { Icon } from "astro-icon/components";
 
   <body>
     <header class="navbar">
-      <a href="/" class="logo">AP.</a>
+      <a href="/" class="logo">Alfonso Palma</a>
       <a href="/" class="back">← Back to portfolio</a>
     </header>
 
@@ -329,14 +329,15 @@ import { Icon } from "astro-icon/components";
 
   :global(html) {
     scroll-behavior: smooth;
+    color-scheme: dark;
   }
 
   :global(body) {
     margin: 0;
-    background: #F7F7F5;
-    color: #111111;
+    background: #0f1213;
+    color: #edf1f2;
     font-family:
-      Inter,
+      Figtree, Inter, Geist,
       ui-sans-serif,
       system-ui,
       -apple-system,
@@ -368,7 +369,7 @@ import { Icon } from "astro-icon/components";
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #d4d3cd;
+    border-bottom: 1px solid #303638;
   }
 
   .logo {
@@ -393,7 +394,7 @@ import { Icon } from "astro-icon/components";
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #6B6B66;
+    color: #98a2a6;
   }
 
   .hero h1 {
@@ -407,7 +408,7 @@ import { Icon } from "astro-icon/components";
 
   .hero h1 span,
   .section-content h2 span {
-    color: #8A7F6A;
+    color: #cdd4d6;
   }
 
   .hero-grid {
@@ -422,7 +423,7 @@ import { Icon } from "astro-icon/components";
     margin: 0;
     font-size: 24px;
     line-height: 1.5;
-    color: #6B6B66;
+    color: #98a2a6;
   }
 
   .meta {
@@ -436,13 +437,13 @@ import { Icon } from "astro-icon/components";
     flex-direction: column;
     gap: 9px;
     padding-top: 14px;
-    border-top: 1px solid #d4d3cd;
+    border-top: 1px solid #303638;
   }
 
   .meta span {
     font-size: 9px;
     letter-spacing: 0.12em;
-    color: #6B6B66;
+    color: #98a2a6;
   }
 
   .meta strong {
@@ -453,8 +454,8 @@ import { Icon } from "astro-icon/components";
   .impact {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    border-top: 1px solid #c9c8c1;
-    border-bottom: 1px solid #c9c8c1;
+    border-top: 1px solid #1d2225;
+    border-bottom: 1px solid #1d2225;
   }
 
   .impact-item {
@@ -462,12 +463,12 @@ import { Icon } from "astro-icon/components";
   }
 
   .impact-item + .impact-item {
-    border-left: 1px solid #c9c8c1;
+    border-left: 1px solid #1d2225;
   }
 
   .impact-item > span {
     font-size: 10px;
-    color: #6B6B66;
+    color: #98a2a6;
   }
 
   .impact-item strong {
@@ -482,7 +483,7 @@ import { Icon } from "astro-icon/components";
     margin: 0;
     max-width: 360px;
     line-height: 1.6;
-    color: #6B6B66;
+    color: #98a2a6;
   }
 
   .content-section {
@@ -498,7 +499,7 @@ import { Icon } from "astro-icon/components";
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: #6B6B66;
+    color: #98a2a6;
   }
 
   .section-label p {
@@ -522,20 +523,20 @@ import { Icon } from "astro-icon/components";
     margin: 0 0 28px;
     font-size: 19px;
     line-height: 1.7;
-    color: #6B6B66;
+    color: #98a2a6;
   }
 
   .dark {
     width: 100%;
     max-width: none;
     padding-inline: max(32px, calc((100vw - 1400px) / 2));
-    background: #111111;
-    color: #F7F7F5;
+    background: #161a1c;
+    color: #edf1f2;
   }
 
   .dark .section-label,
   .dark .section-content > p {
-    color: #a4a39c;
+    color: #cdd4d6;
   }
 
   .workflow,
@@ -566,12 +567,12 @@ import { Icon } from "astro-icon/components";
     padding: 28px;
     display: flex;
     flex-direction: column;
-    border: 1px solid #c9c8c1;
+    border: 1px solid #1d2225;
   }
 
   .workflow-card > span {
     font-size: 10px;
-    color: #6B6B66;
+    color: #98a2a6;
   }
 
   .workflow-card :global(svg) {
@@ -591,24 +592,24 @@ import { Icon } from "astro-icon/components";
     margin: 0;
     font-size: 13px;
     line-height: 1.5;
-    color: #6B6B66;
+    color: #98a2a6;
   }
 
   .connector {
-    color: #8A7F6A;
+    color: #cdd4d6;
     font-size: 22px;
   }
 
   .sla {
-    border-top: 1px solid #c9c8c1;
+    border-top: 1px solid #1d2225;
   }
 
   .sla-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     margin-top: 80px;
-    border-top: 1px solid #c9c8c1;
-    border-bottom: 1px solid #c9c8c1;
+    border-top: 1px solid #1d2225;
+    border-bottom: 1px solid #1d2225;
   }
 
   .sla-grid article {
@@ -619,13 +620,13 @@ import { Icon } from "astro-icon/components";
   }
 
   .sla-grid article + article {
-    border-left: 1px solid #c9c8c1;
+    border-left: 1px solid #1d2225;
   }
 
   .sla-grid span {
     font-size: 9px;
     letter-spacing: 0.12em;
-    color: #8A7F6A;
+    color: #cdd4d6;
   }
 
   .sla-grid strong {
@@ -640,24 +641,24 @@ import { Icon } from "astro-icon/components";
     max-width: 340px;
     margin: 0;
     line-height: 1.6;
-    color: #6B6B66;
+    color: #98a2a6;
   }
 
   .value-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     margin-top: 75px;
-    border-top: 1px solid #c9c8c1;
+    border-top: 1px solid #1d2225;
   }
 
   .value-grid div {
     min-height: 220px;
     padding: 28px 28px 28px 0;
-    border-bottom: 1px solid #c9c8c1;
+    border-bottom: 1px solid #1d2225;
   }
 
   .value-grid div:nth-child(odd) {
-    border-right: 1px solid #c9c8c1;
+    border-right: 1px solid #1d2225;
   }
 
   .value-grid div:nth-child(even) {
@@ -666,7 +667,7 @@ import { Icon } from "astro-icon/components";
 
   .value-grid span {
     font-size: 10px;
-    color: #6B6B66;
+    color: #98a2a6;
   }
 
   .value-grid strong {
@@ -680,20 +681,20 @@ import { Icon } from "astro-icon/components";
     margin: 0;
     max-width: 390px;
     line-height: 1.6;
-    color: #6B6B66;
+    color: #98a2a6;
   }
 
   .technology {
     padding: 120px 0;
-    border-top: 1px solid #c9c8c1;
+    border-top: 1px solid #1d2225;
   }
 
   .tech-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     margin-top: 50px;
-    border-top: 1px solid #c9c8c1;
-    border-bottom: 1px solid #c9c8c1;
+    border-top: 1px solid #1d2225;
+    border-bottom: 1px solid #1d2225;
   }
 
   .tech-grid > div {
@@ -705,7 +706,7 @@ import { Icon } from "astro-icon/components";
   }
 
   .tech-grid > div + div {
-    border-left: 1px solid #c9c8c1;
+    border-left: 1px solid #1d2225;
   }
 
   .tech-grid :global(svg) {
@@ -737,7 +738,7 @@ import { Icon } from "astro-icon/components";
     display: block;
     width: 100%;
     height: auto;
-    border: 1px solid #d4d3cd;
+    border: 1px solid #303638;
     border-radius: 4px;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.08);
   }
@@ -747,19 +748,19 @@ import { Icon } from "astro-icon/components";
     margin: 20px 0 0;
     font-size: 13px;
     line-height: 1.6;
-    color: #6B6B66;
+    color: #98a2a6;
   }
 
   .next {
     padding: 120px 0;
-    border-top: 1px solid #c9c8c1;
+    border-top: 1px solid #1d2225;
   }
 
   .next p {
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.12em;
-    color: #6B6B66;
+    color: #98a2a6;
   }
 
   .next a {
@@ -775,9 +776,9 @@ import { Icon } from "astro-icon/components";
     padding: 28px 0;
     display: flex;
     justify-content: space-between;
-    border-top: 1px solid #c9c8c1;
+    border-top: 1px solid #1d2225;
     font-size: 11px;
-    color: #6B6B66;
+    color: #98a2a6;
   }
 
   footer a {
@@ -785,6 +786,12 @@ import { Icon } from "astro-icon/components";
   }
 
   @media (max-width: 900px) {
+    .hero h1,
+    .section-content h2,
+    .next a {
+      overflow-wrap: anywhere;
+    }
+
     .navbar,
     .hero,
     .impact,
@@ -820,7 +827,7 @@ import { Icon } from "astro-icon/components";
     .sla-grid article + article,
     .tech-grid > div + div {
       border-left: none;
-      border-top: 1px solid #c9c8c1;
+      border-top: 1px solid #1d2225;
     }
 
     .workflow-flow {

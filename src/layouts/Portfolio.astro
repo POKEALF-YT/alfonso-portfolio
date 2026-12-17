@@ -1,0 +1,84 @@
+---
+import "../styles/long-exposure.css";
+import DotMark from "../components/DotMark.astro";
+
+const { title = "Alfonso Palma — Business Intelligence, Data & AI", description = "Alfonso Palma applies business intelligence, data analytics, AI and automation to solve business problems." } = Astro.props;
+const home = Astro.url.pathname === "/";
+const links = [
+  { label: "Case Studies", id: "work" },
+  { label: "About Me", id: "about" },
+  { label: "Contact", id: "contact" },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div id="home" class="lx-root" data-theme="dark">
+      <div class="lx-frame">
+        <header class="lx-nav" data-open="false">
+          <a href={home ? "#home" : "/"} class="lx-brand"><DotMark size={18} /><span class="lx-serif">Alfonso Palma</span></a>
+          <nav class="lx-links" aria-label="Main navigation">
+            {links.map(({ label, id }) => <a href={`${home ? "" : "/"}#${id}`}>{label}</a>)}
+          </nav>
+          <div class="lx-nav-end">
+            <button type="button" class="lx-burger" aria-label="Menu" aria-controls="mobile-nav" aria-expanded="false"><i></i><i></i></button>
+          </div>
+          <nav class="lx-drawer" id="mobile-nav" aria-label="Mobile navigation" inert>
+            {links.map(({ label, id }) => <a href={`${home ? "" : "/"}#${id}`}>{label}</a>)}
+          </nav>
+        </header>
+        <main class="lx-main"><slot /></main>
+        <footer class="lx-footer">
+          <div class="lx-foot-bottom">
+            <span>© {new Date().getFullYear()} Alfonso Palma</span>
+            <a href="#home">Back to top ↑</a>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>
+
+<script>
+  const nav = document.querySelector<HTMLElement>(".lx-nav");
+  const button = nav?.querySelector<HTMLButtonElement>(".lx-burger");
+  const drawer = nav?.querySelector<HTMLElement>(".lx-drawer");
+  if (nav && button && drawer) {
+    const toggle = (open: boolean) => {
+      nav.dataset.open = String(open);
+      button.setAttribute("aria-expanded", String(open));
+      drawer.inert = !open;
+    };
+    button.addEventListener("click", () => toggle(drawer.inert));
+    drawer.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("a")) toggle(false);
+    });
+    nav.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !drawer.inert) {
+        toggle(false);
+        button.focus();
+      }
+    });
+  }
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const reveal = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting && entry.target instanceof HTMLElement) {
+          entry.target.dataset.rv = "1";
+          reveal.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.12 });
+    document.querySelectorAll<HTMLElement>(".lx-rv").forEach((element) => {
+      if (element.getBoundingClientRect().top >= innerHeight) element.dataset.rv = "0";
+      reveal.observe(element);
+    });
+  }
+</script>

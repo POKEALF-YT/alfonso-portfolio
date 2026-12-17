@@ -1,0 +1,78 @@
+---
+import "../styles/case-selector.css";
+import Field from "./Field.astro";
+import DotMark from "./DotMark.astro";
+import { groups } from "../content/portfolio";
+
+const areas = [
+  { description: "Turn operational data into decision-ready reporting.", field: "glacier", flow: ["Data Sources", "Modeling", "Analytics", "Insights"], points: ["KPI Monitoring", "Business Performance", "Decision-Making"], href: "/projects/business-intelligence/" },
+  { description: "Coordinate specialized agents around business decisions.", field: "copper", flow: ["Input", "Specialized Agents", "Reasoning", "Recommendations"], points: ["Multi-Agent Systems", "AI Automation", "Decision Intelligence"], href: "/projects/agentic-ai/" },
+  { description: "Translate historical patterns into forward-looking plans.", field: "moss", flow: ["Historical Data", "Modeling", "Forecasting", "Planning"], points: ["Demand Forecasting", "Resource Optimization", "Scenario Analysis"], href: "/projects/demand-forecasting/" },
+  { description: "Connect processes and technology from design to implementation.", field: "dusk", flow: ["Business Needs", "Design", "Integration", "Implementation"], points: ["Process Automation", "System Integration", "Operational Efficiency"], href: "/projects/operations-management/" },
+] as const;
+---
+
+<section id="work" class="lx-section">
+  <div class="lx-head lx-rv"><h2 class="lx-h2 lx-serif">Case Studies</h2></div>
+  <div class="lx-svc lx-rv" data-case-selector>
+    <div class="lx-svc-tabs" role="tablist" aria-label="Case study areas" aria-orientation="vertical">
+      {areas.map((area, index) => (
+        <button type="button" role="tab" id={`area-tab-${index}`} aria-controls={`area-panel-${index}`} aria-selected={index === 0} tabindex={index === 0 ? 0 : -1} class="lx-svc-tab">
+          <span class="lx-svc-n">{String(index + 1).padStart(2, "0")}</span>
+          <span class="lx-svc-t"><b>{groups[index].title}</b><small><span>{area.description}</span></small></span>
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+      ))}
+    </div>
+    {areas.map((area, index) => (
+      <div id={`area-panel-${index}`} class="lx-svc-panel" role="tabpanel" aria-labelledby={`area-tab-${index}`} hidden={index !== 0}>
+        <Field field={area.field} salt={`svc${groups[index].title}`} live class="lx-svc-img">
+          <div class="lx-flow">
+            {area.flow.map((node, position) => (
+              <>
+                <span class="lx-node" style={{ animationDelay: position * 90 + "ms" }}><i aria-hidden="true"></i>{node}</span>
+                {position < area.flow.length - 1 && <span class="lx-wire" style={{ animationDelay: position * .45 + "s" }} aria-hidden="true"><b></b></span>}
+              </>
+            ))}
+          </div>
+        </Field>
+        <ul class="lx-svc-points">
+          {area.points.map((point, position) => <li style={{ animationDelay: position * 60 + "ms" }}><DotMark size={12} />{point}</li>)}
+        </ul>
+        <div class="lx-svc-actions">
+          <a class="lx-btn" href={area.href} aria-label={`View Case Study: ${index === 3 ? groups[3].projects[0].title : groups[index].title}`}>View Case Study</a>
+          {index === 3 && <a class="lx-btn lx-btn-soft" href={groups[3].projects[1].href}>{groups[3].projects[1].title}</a>}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  const selector = document.querySelector("[data-case-selector]");
+  if (selector) {
+    const tabs = [...selector.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...selector.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+
+    function select(index: number, focus = false) {
+      tabs.forEach((tab, current) => {
+        const selected = current === index;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panels[current].hidden = !selected;
+      });
+      if (focus) tabs[index].focus();
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => select(index));
+      tab.addEventListener("keydown", (event) => {
+        const direction = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
+        if (direction === undefined && event.key !== "Home" && event.key !== "End") return;
+        event.preventDefault();
+        const target = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (index + (direction ?? 0) + tabs.length) % tabs.length;
+        select(target, true);
+      });
+    });
+  }
+</script>

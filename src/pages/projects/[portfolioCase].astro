@@ -1,0 +1,98 @@
+---
+import Portfolio from "../../layouts/Portfolio.astro";
+import DashboardFigure from "../../components/DashboardFigure.astro";
+import OperationsIntelligence from "../../components/OperationsIntelligence.astro";
+import { groups } from "../../content/portfolio";
+
+export function getStaticPaths() {
+  const customer = groups[3].projects[1];
+  return [
+    { params: { portfolioCase: "business-intelligence" }, props: { title: groups[0].title, kind: "bi" } },
+    { params: { portfolioCase: "agentic-ai" }, props: { title: groups[1].title, kind: "ai" } },
+    { params: { portfolioCase: customer.id }, props: { title: customer.title, kind: "customer", summary: customer.summary } },
+  ];
+}
+
+const { title, kind, summary } = Astro.props;
+
+const dashboards = [
+  {
+    id: "sales-revenue-dashboard",
+    title: "Sales & Revenue Dashboard",
+    context: "B2C commercial reporting for inbound and outbound activity. The dashboard brings sales, first-payment collections and new enrollments into one Power BI view so teams can track revenue and enrollment activity together.",
+    capabilities: ["Compare sales booked and cash collected by month", "Review weekly sales and new enrollments", "Compare cumulative sales across months and break down revenue by acquisition source and program"],
+    src: "/images/DASHBOARD%20MENSUAL%20B2C.avif",
+    alt: "Power BI commercial dashboard showing monthly sales and collections, weekly new enrollments, and revenue breakdowns.",
+  },
+  {
+    id: "student-performance-dashboard",
+    title: "Student Performance Dashboard",
+    context: "Academic reporting for training cohorts. The Power BI view brings together attendance, platform activity and participant feedback so educators can identify where a cohort or an individual might need follow-up.",
+    capabilities: ["Filter by training group and area", "Compare attendance, platform activity and satisfaction by session", "Review participant progress, evaluation and accreditation in a single view"],
+    src: "/images/DAHSBOARD_BEDU_ALUMNOS.png",
+    alt: "Power BI academic dashboard with cohort metrics by session, a table of example participants, and individual progress charts.",
+  },
+];
+---
+
+<Portfolio title={`${title} — Alfonso Palma`} description={summary ?? `Explore ${title} case studies by Alfonso Palma.`}>
+  <section class="lx-hero">
+    <h1 class="lx-h1 lx-serif lx-in">{title}</h1>
+    <div class="lx-actions lx-in"><a href="/#work" class="lx-btn lx-btn-soft">Back to case studies</a></div>
+  </section>
+
+  {kind === "bi" && (
+    <div class="portfolio-cases">
+      {dashboards.map((dashboard) => (
+        <section id={dashboard.id} class="lx-section">
+          <div class="lx-head lx-head-left"><h2 class="lx-h2 lx-serif">{dashboard.title}</h2></div>
+          <p class="lx-prose-lead">{dashboard.context}</p>
+          <ul class="case-capabilities">{dashboard.capabilities.map((item) => <li>{item}</li>)}</ul>
+          <DashboardFigure src={dashboard.src} title={dashboard.title} alt={dashboard.alt} />
+        </section>
+      ))}
+    </div>
+  )}
+
+  {kind === "ai" && (
+    <>
+      <OperationsIntelligence />
+      <section id="orchestrate-2026" class="lx-section portfolio-cases">
+        <div class="lx-head lx-head-left">
+          <p class="lx-lede">Application 02 · HackerRank Orchestrate December 2026</p>
+          <h2 class="lx-h2 lx-serif">Multi-Agent Marketing Intelligence</h2>
+        </div>
+        <h3 class="lx-prose-lead lx-serif">Business Case</h3>
+        <div class="business-case">
+          <section><h4>Business Challenge</h4><p>Choose a campaign offer and allocate a limited marketing budget across markets while respecting the campaign’s spending limits and cost guardrails.</p></section>
+          <section><h4>Proposed Solution</h4><p>An agent workflow compares eligible offer and allocation options using projected qualifying orders. The recommendation shows its rationale and the constraints it satisfies.</p></section>
+          <section><h4>Multi-Agent Architecture</h4><p>A data specialist checks supply and campaign inputs while a marketing specialist reviews creative context. A manager combines the findings and establishes which options are eligible. An optimizer compares allocations, then an output stage and an independent evaluator record the recommendation and its verdict.</p></section>
+          <section><h4>Decision-Making Process</h4><p>Establish the budget and guardrails, review findings from both specialists, rank feasible options and check the selected allocation against the campaign constraints.</p></section>
+          <section><h4>Results</h4><p>The recorded replay shows a fixed-bundle recommendation in an anonymized case with both market-level and campaign-wide guardrails. The order counts shown in the demo are projections for the decision exercise.</p></section>
+        </div>
+        <figure class="demo-video">
+          <video controls playsinline preload="none" aria-label="Orchestrate demonstration of campaign analysis and agent collaboration">
+            <source src="/media/orchestrate-demo.mp4" type="video/mp4" />
+            <a href="/media/orchestrate-demo.mp4">Open the demonstration video</a>
+          </video>
+          <figcaption>Demonstration of the recorded workflow using anonymized campaign scenarios. The video has no audio.</figcaption>
+        </figure>
+      </section>
+    </>
+  )}
+
+  {kind === "customer" && <div class="lx-prose"><p class="lx-prose-lead">{summary}</p></div>}
+</Portfolio>
+<style>
+  .portfolio-cases { max-width: 960px; margin-inline: auto; }
+  .portfolio-cases .lx-head { margin-bottom: 24px; }
+  .case-capabilities { margin-top: 18px; list-style: disc; padding-inline-start: 20px; color: var(--lx-muted); }
+  .case-capabilities li + li { margin-top: 6px; }
+  .business-case { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 6px; margin-top: 18px; }
+  .business-case section { background: var(--lx-soft); border-radius: 18px; padding: 22px; }
+  .business-case h4 { margin: 0 0 8px; font-family: var(--lx-serif); font-size: 22px; font-weight: 400; }
+  .business-case p, .demo-video figcaption { color: var(--lx-muted); }
+  .demo-video { margin-top: 28px; }
+  .demo-video video { width: 100%; display: block; aspect-ratio: 16 / 9; background: #0d0f11; border-radius: 18px; }
+  .demo-video figcaption { margin-top: 10px; font-size: 14px; }
+</style>

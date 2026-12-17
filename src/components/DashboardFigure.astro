@@ -1,0 +1,37 @@
+---
+const { src, alt, title } = Astro.props;
+const id = src.includes("avif") ? "sales-image" : "student-image";
+---
+<figure class="dashboard-figure">
+  <a href={src} data-image-dialog={id} aria-label={`Enlarge ${title}`}>
+    <img src={src} alt={alt} loading="lazy" />
+  </a>
+  <figcaption><a class="lx-link" href={src} data-image-dialog={id}>Enlarge dashboard ↗</a></figcaption>
+</figure>
+<dialog id={id} class="dashboard-dialog" aria-label={title}>
+  <div class="dashboard-dialog-actions">
+    <a href={src} target="_blank" rel="noopener" class="lx-btn lx-btn-soft">Open full resolution ↗</a>
+    <form method="dialog"><button class="lx-btn" autofocus>Close</button></form>
+  </div>
+  <img src={src} alt={alt} loading="lazy" />
+</dialog>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>("a[data-image-dialog]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const dialog = document.getElementById(link.dataset.imageDialog ?? "");
+      if (!(dialog instanceof HTMLDialogElement) || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      dialog.showModal();
+    });
+  });
+</script>
+<style>
+  .dashboard-figure { margin-top: 24px; }
+  .dashboard-figure img { display: block; width: 100%; max-height: 620px; object-fit: contain; background: #161a1c; border-radius: 18px; }
+  .dashboard-figure figcaption { margin-top: 10px; }
+  .dashboard-dialog { width: min(95vw, 1320px); max-height: 90vh; padding: clamp(12px, 2vw, 24px); background: #161a1c; color: #edf1f2; border: 1px solid #303638; border-radius: 18px; }
+  .dashboard-dialog::backdrop { background: #0f1213dd; }
+  .dashboard-dialog-actions { position: sticky; top: 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; padding: 4px 0 12px; background: #161a1c; }
+  .dashboard-dialog img { display: block; width: 100%; height: auto; }
+</style>
